@@ -31,7 +31,6 @@ import re
 import sys
 from collections import defaultdict
 from datetime import date
-from html import escape
 
 from mapdraw import build_map
 
@@ -72,15 +71,6 @@ def day(iso, lang):
 def live(key, value):
     """Numbers and dates the page script refreshes when live data arrives from the Google Sheet."""
     return f'<span data-live="{key}">{value}</span>'
-
-
-def table_rows(districts, totals):
-    out = []
-    for d in sorted(districts, key=lambda d: (-totals[d['district']][0], d['district'])):
-        n, k = totals[d['district']]
-        out.append(f'<tr data-d="{escape(d["district"])}"><th scope="row">{escape(d["district"])}</th>'
-                   f'<td class="num">{n}</td><td class="num">{k}</td></tr>')
-    return ''.join(out)
 
 
 def expand(s):
@@ -126,15 +116,12 @@ def main():
     fills = {
         '@@MAP_CITY@@': city_svg,
         '@@MAP_PROV@@': prov_svg,
-        '@@TABLE_ROWS@@': table_rows(districts, totals),
         '@@DATA_JSON@@': json.dumps(data, ensure_ascii=False, separators=(',', ':')),
         '@@YEAR_OPTIONS@@': year_opts,
         '@@N_PROV@@': live('n_prov', n_prov),
         '@@K_PROV@@': live('k_prov', k_prov),
         '@@N_ALL@@': live('n_all', n_all),
         '@@N_OUT@@': live('n_out', n_all - n_prov),
-        '@@N_IDENT@@': live('n_ident', rep['identified_by_team']),
-        '@@K_ALL@@': live('k_all', rep['triatoma_infestans']['total']),
         '@@FROM_ES@@': live('from_es', month(rep['first_report'], 'es')),
         '@@FROM_EN@@': live('from_en', month(rep['first_report'], 'en')),
         '@@TO_ES@@': live('to_es', month(rep['last_report'], 'es')),

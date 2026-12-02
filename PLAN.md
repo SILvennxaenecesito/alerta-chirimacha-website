@@ -39,14 +39,14 @@ One page, Spanish first, with an English toggle. On phones, a "Reportar por What
 
 | # | Section | What it does |
 |---|---|---|
-| 1 | Report (top) | "¿Encontraste una chirimacha?", the WhatsApp button and the number in large type, and the team's photo of a whole adult chirimacha. "Free · No app needed · We never publish names or addresses." |
-| 2 | How to report | Three steps adapted from Texas A&M: don't touch it (catch it with a bag or glove, keep it closed in a jar or bag); note when and where (date, time, inside or outside, possible bites); photo and WhatsApp with your district. A note on squashed insects. What happens next. How many of the insects the team identified were chirimachas (29 of 496 as of November 2026). |
-| 3 | Recognize it | The photo with numbered features: cone-shaped head, thin antennae and legs, flat dark body, striped edge. Three short facts (night, hiding places, wingless young), one sentence on look-alikes, and a link to compare with real photos on iNaturalist. |
+| 1 | Report (top) | "¿Encontraste una chirimacha?", the WhatsApp button and the number in large type, and the team's photo of a whole adult chirimacha. What happens after a report: the team checks it and, if it is a chirimacha, works with the Ministry of Health to get rid of them. "Free · We never publish names or addresses." |
+| 2 | How to report | Two steps: don't touch it (catch it with a bag or glove, keep it closed in a jar or bag); photo and WhatsApp with your district. A note on squashed insects. What happens next: an inspection of the home, and the chirimachas are eliminated. |
+| 3 | Recognize it | The photo with numbered features: cone-shaped head, thin antennae and legs, flat dark body, striped edge. Three short facts (night, hiding places, wingless young), one sentence on look-alikes, and a button to the photos on iNaturalist. |
 | 4 | Reports by district | Real map: elevation, built-up area, Río Chili, main roads, volcanoes and district boundaries. A circle per district (bigger = more reports) with a badge for confirmed chirimachas. City and province views, zoom, a year filter, a panel with reports per year, a table, and a privacy note. |
-| 5 | Alerts | How neighborhood alerts work, the latest alert, and a link to all alerts on Facebook. |
+| 5 | Alerts | How neighborhood alerts work, an example alert, and a button to all alerts on Facebook. |
 | 6 | Video | The team's animated video (2 min 17 s) with four chapters. |
-| 7 | FAQ | Cost, apps, privacy, how to tell if it's a chirimacha, what if it isn't one, a squashed insect, a bite. |
-| 8 | About | What Alerta Chirimacha is, who runs it, the 2023 study, other sources. Footer with the slogan, WhatsApp, Facebook and map credits. |
+| 7 | FAQ | Cost, what happens if it is a chirimacha, privacy, what if it isn't one, how to tell if it's a chirimacha, a squashed insect. |
+| 8 | About | Who runs Alerta Chirimacha, the 2023 study, and "An immune system for the city" (the 2026 trial Alerta Chirimacha is part of), described in Spanish. Footer with the slogan, WhatsApp, Facebook and map credits. |
 
 ## Data and privacy
 
@@ -79,7 +79,8 @@ Not chosen: the lab's own georeferences (very few reports have localities) and a
 ## Phases
 
 1. **Draft v1:** structure, Spanish and English copy, sample map.
-2. **Drafts v2 and v3 (this pull request):** real photo, real map with the team's counts, video with chapters, steps and identification guide adapted from Texas A&M. v3: the whole insect in both photos, iNaturalist links, live numbers from the team's Google Sheet.
+2. **Drafts v2 and v3:** real photo, real map with the team's counts, video with chapters, steps and identification guide adapted from Texas A&M. v3: the whole insect in both photos, iNaturalist links, live numbers from the team's Google Sheet.
+3. **Mike's review (Nov 30):** applied Dec 1 (shorter steps, text on what happens after a report, fewer source lines, no table, FAQ changes, the immune-system paper).
 3. **Team review:** confirm the counting rules and publishing the counts, the safety wording, credits for the photo and video, partner names. Spanish review by native speakers; test on low-end Android phones.
 4. **Launch:** hosting decision; after approval, remove the footer's draft note and the `noindex` tag; link from the Facebook page.
 5. **Later:** photos of reported insects that are not dangerous; a Texas version if Alerta Chirimacha starts there.
@@ -90,11 +91,11 @@ Not chosen: the lab's own georeferences (very few reports have localities) and a
 2. Can the real counts be published as shown (all reports by district and year, plus confirmed *T. infestans*)? Should very small counts be grouped ("1–2")?
 3. Are the counting rules above right (which rows count as reports, what "confirmed" means, Pedregal = Majes)?
 4. Safety wording: catching the insect with a bag or glove, the closed container, cleaning a squashed insect with bleach, the bite advice. Should residents also keep or freeze the insect for pickup (Texas A&M suggests freezing)?
-5. What happens after a report is confirmed? The draft says: "we arrange an inspection of your home and alert your neighbors" (marked *por confirmar*).
+5. ~~What happens after a report is confirmed?~~ Answered by Mike (Nov 30): the team works with the Ministry of Health to inspect the home and eliminate the chirimachas.
 6. Photo: who took the photo on the Facebook page's cover banner, and can we have the original file? The draft crops it from the banner.
 7. Video credits and version (the end card shows the Arequipa regional government and health office).
 8. Which partner names (and logos, if any) can appear?
-9. Show the full list of neighborhood alerts on the site, or only link to Facebook?
+9. ~~Show the full list of neighborhood alerts on the site?~~ Mike (Nov 30): the Facebook button is enough. (He asked about an RSS feed; Facebook pages no longer offer one, and Facebook's embed would add its tracking to the page.)
 10. Hosting and domain.
 11. Live numbers: who can deploy the sheet script (the sheet owner, about 5 minutes)? Is it fine that the district totals are served publicly from Google, as they are on the page?
 12. iNaturalist: may the site link the `lauratamayo` observations, and are their locations obscured?
@@ -105,7 +106,8 @@ Not chosen: the lab's own georeferences (very few reports have localities) and a
 - Alerta Chirimacha report log (the team's Google Sheet, not in this repository), October 2020 to November 2026.
 - iNaturalist observations, account `lauratamayo`, linked for comparing photos: https://www.inaturalist.org/observations?subview=grid&user_id=lauratamayo&verifiable=any
 - The team's video (CHAGAS_Final_v2, 2022) and its four parts.
+- Levy MZ, Tamayo LD, Condori-Pino CE, Arevalo-Nieto C, et al. "An immune system for the city: A cluster-randomized trial of a new paradigm for surveillance and control of disease vectors." *PLOS Neglected Tropical Diseases*, 2026. https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014464 (60 zones of Arequipa; the immune-style approach found 23 infested homes, the conventional one 5; Alerta Chirimacha is part of this project).
 - Tamayo LD, Condori-Pino CE, Sanchez Z, Gonçalves R, Málaga Chávez FS, Castillo-Neyra R, Levy MZ, Paz-Soldan VA. *PLOS Neglected Tropical Diseases* 17(10), 2023. https://doaj.org/article/b79d628a9df244229518f3d67ce0c716 (first 26 months: 206 reports, 11 *T. infestans*; 57% more confirmed reports than the traditional system).
-- Texas A&M Kissing Bug Community Science Program, "Found a bug?": https://kissingbug.tamu.edu/found-a-bug/ (handling, closed container, notes to record, squashed insects, identification traits). Its statement that no other insects carry the parasite was **not** copied: the lab showed in the laboratory that bed bugs can transmit *T. cruzi* (Salazar R, Castillo-Neyra R, Tustin AW, Borrini-Mayorí K, Náquira C, Levy MZ. *Am J Trop Med Hyg* 92(2):331–335, 2015. doi:10.4269/ajtmh.14-0483).
+- Texas A&M Kissing Bug Community Science Program, "Found a bug?": https://kissingbug.tamu.edu/found-a-bug/ (handling, closed container, squashed insects, identification traits). The source lines that credited it on the page were removed at Mike's request (Nov 30); the credit stays here. Its statement that no other insects carry the parasite was **not** copied: the lab showed in the laboratory that bed bugs can transmit *T. cruzi* (Salazar R, Castillo-Neyra R, Tustin AW, Borrini-Mayorí K, Náquira C, Levy MZ. *Am J Trop Med Hyg* 92(2):331–335, 2015. doi:10.4269/ajtmh.14-0483).
 - CDC triatomine guidance (don't touch or squash the bug; capture it in a container): https://www.cdc.gov/parasites/chagas/gen_info/vectors
 - Map: INEI via perugeopkg (CC BY-SA 4.0), OpenStreetMap contributors (ODbL), Terrain Tiles on AWS Open Data. Details in `site/data/map/README.md`.

@@ -1,6 +1,6 @@
 # Handoff: Alerta Chirimacha website
 
-Read this first in any new task on this project. Updated 2026-11-25. Prepared by Sil Necesito (volunteer research assistant) for Dr. Michael Z. Levy and the Alerta Chirimacha team.
+Read this first in any new task on this project. Updated 2026-12-01. Prepared by Sil Necesito (volunteer research assistant) for Dr. Michael Z. Levy and the Alerta Chirimacha team.
 
 > This repository is shared with the team. Commit messages, pull requests and notes here are written for the team. Keep them professional: no personal notes.
 
@@ -35,6 +35,8 @@ Related repository: `SILvennxaenecesito/levy-lab-website` (lab homepage drafts a
 
 **From the review of draft v1 (Nov 23):** use a real chirimacha photo from the Facebook alert; a real map that shows the geography with the reports highlighted; Texas A&M's "Found a bug?" page as a reference.
 
+**From Mike's notes on the site (Nov 30, a marked-up printout), applied Dec 1:** after a report, the team checks it and, if it is a chirimacha, works with the Ministry of Health to eliminate them; two steps instead of three (no "write down when and where"); no "no app needed" pill or FAQ; no 29/496 box; no source lines on the page (Texas A&M, "Fuentes", "Otras fuentes"); no "bite is painless"; iNaturalist as a button only; no table under the map; alerts: the Facebook button is enough; new FAQ "¿Qué pasará si es una chirimacha?"; no bite FAQ; "Quiénes somos" says only who runs it; add the "An immune system for the city" paper in Spanish. He also asked how to keep the counts up to date (the sheet script, once deployed).
+
 **From the review of draft v2 (Nov 25):** show the whole insect, legs included, in both photos; link iNaturalist so people can compare their insect with real chirimachas; connect the page to the team's Google Sheet so new reports show up on their own.
 
 ## 3. Content rules
@@ -45,17 +47,17 @@ Related repository: `SILvennxaenecesito/levy-lab-website` (lab homepage drafts a
 4. **No logos** (Penn, UPCH, Gerencia Regional de Salud, or the Alerta Chirimacha mark) in the site's own design until the team confirms which may be used. Partner names stay marked *por confirmar*. (The team's video ends with its own partner logos; that is their material.)
 5. The only contact channels are the program's WhatsApp number (989 279 579, to be confirmed) and the Facebook page https://www.facebook.com/AlertaChirimacha/. This differs from the lab-site drafts, which carry no phone numbers; for this site the team chose WhatsApp.
 6. Spanish first, English toggle. Short sentences.
-7. Health and safety wording (handling insects, cleaning, bites) stays marked *por confirmar* until the team approves it. It follows CDC and Texas A&M guidance.
+7. Health and safety wording (handling insects, cleaning) stays marked *por confirmar* until the team approves it. It follows CDC and Texas A&M guidance. Text Mike rewrote in his Nov 30 notes is no longer marked.
 8. No generated photos or videos; use the team's own material, with credit.
 9. Map credits stay under the map and in the footer (INEI/perugeopkg CC BY-SA 4.0, OpenStreetMap ODbL, Terrain Tiles).
 
 ## 4. How the site is built
 
 - `site/source/template.html`: edit this, not `index.html`. Bilingual macros are Spanish first: `⟦Español||English⟧` in HTML, `⟪Español||English⟫` in SVG text, `attr="⟦…||…⟧"` for attributes, and `<title>/<desc>/<option>⟦…||…⟧`. Note: the lab-site repo uses English first.
-- `site/source/build.py`: reads `site/data/districts.csv`, `reports.json` and `live.json`, checks the district names and that the district totals match the summary, fills the numbers into the text (each one marked `data-live` so the page can refresh it), builds the table, and expands the macros. Run from `site/source/`: `python3 build.py template.html ../data ../index.html`. Standard library only.
+- `site/source/build.py`: reads `site/data/districts.csv`, `reports.json` and `live.json`, checks the district names and that the district totals match the summary, fills the numbers into the text (each one marked `data-live` so the page can refresh it), and expands the macros. Run from `site/source/`: `python3 build.py template.html ../data ../index.html`. Standard library only.
 - `site/source/mapdraw.py`: draws the city and province views as SVG from `site/data/map/*.geojson`: elevation bands, built-up area, rivers, roads, district boundaries (click targets), volcano and Plaza de Armas markers, district labels placed to avoid overlaps, and report circles. Circle area is proportional to reports, on one scale for all years; the magenta badge shows confirmed *T. infestans*.
-- Page script: language toggle; city/province views; zoom (+/−, double-click, drag when zoomed; labels and circles shrink a little as you zoom so the map stays readable; names hide when too small to read); year filter; selection panel with reports per year; table sorted by the current filter; video chapters.
-- Live numbers: if `site/data/live.json` has the script's address, the page asks it for the totals on every visit (10-second limit) and updates the counts, dates, circles, table, year list and "Datos al" date. If the answer is missing or not in the expected format (version 1), the page keeps the snapshot. Tested with a mock of the script, including Google's redirect, errors, wrong formats and a timeout.
+- Page script: language toggle; city/province views; zoom (+/−, double-click, drag when zoomed; labels and circles shrink a little as you zoom so the map stays readable; names hide when too small to read); year filter; selection panel with reports per year; video chapters. (The table under the map was removed at Mike's request; each circle on the map is a keyboard-focusable button whose label reads out the district's numbers.)
+- Live numbers: if `site/data/live.json` has the script's address, the page asks it for the totals on every visit (10-second limit) and updates the counts, dates, circles, panel, year list and "Datos al" date. If the answer is missing or not in the expected format (version 1), the page keeps the snapshot. Tested with a mock of the script, including Google's redirect, errors, wrong formats and a timeout.
 - `site/assets/chirimacha.jpg` (580×884): cropped from the cover banner of the Alerta Chirimacha Facebook page and turned so the head points up. All six legs are whole; the antenna tips touch the edge because the banner cuts them off. No tag over the photo any more. No EXIF data. The numbered markers in "Recognize it" are placed for this crop (head, antenna, body, striped edge).
 - `site/media/`: the team's video re-encoded for the web (720p H.264, 7 MB), a poster frame and four chapter thumbnails. Chapters: 0:00, 0:34, 1:04, 1:43 (the full video is the four parts joined, minus three end cards).
 - `tools/aggregate_reports.py`: report log (Excel file, CSV download of the DENUNCIAS tab, or a text export) → `site/data/reports.json` and `reports-by-district.csv`. Rules in its docstring and in PLAN.md. Treats `NA`/`NULL` cells as empty.
@@ -78,13 +80,15 @@ Related repository: `SILvennxaenecesito/levy-lab-website` (lab homepage drafts a
 ## 6. Open items
 
 **Waiting on the team** (also in PLAN.md)
-- [ ] Confirm the WhatsApp number and the wording of "what happens next".
+- [ ] Confirm the WhatsApp number. ("What happens next" is now Mike's wording.)
 - [ ] Approve publishing the counts, and the counting rules (DENUNCIA/REPORTE rows, "confirmed" = *T. infestans*, Pedregal = Majes). Group very small counts?
-- [ ] Safety wording (bag or glove, closed container, bleach, bites). Keep or freeze the insect for pickup?
+- [ ] Safety wording (bag or glove, closed container, bleach). Keep or freeze the insect for pickup?
+- [ ] Ask Mike what the line in the margin next to the FAQs "¿Van a publicar mi nombre o mi dirección?" and "¿Y si no es una chirimacha?" means (move them? keep them?). They are unchanged for now.
+- [ ] "An immune system for the city" is described in Spanish and links to the article, which is in English. Link a Spanish version instead if the lab has one (or the Spanish explainer, once it exists).
 - [ ] Original file and credit for the photo (now the Facebook cover banner); credits for the video.
 - [ ] Deploy the sheet script (the sheet owner, about 5 minutes: `tools/apps-script/README.md`), then put its address in `site/data/live.json` and rebuild. Until then the page shows the Nov 25 snapshot.
 - [ ] iNaturalist: check with the account owner that the site may link the observations, and that their locations are obscured (geoprivacy), because iNaturalist's map shows where each insect was found. If they are not, drop the map link or obscure the observations first.
-- [ ] Partner names and logos; full alert list or Facebook link only.
+- [ ] Partner names and logos.
 - [ ] Hosting and domain.
 
 **Next drafting steps**
@@ -93,6 +97,8 @@ Related repository: `SILvennxaenecesito/levy-lab-website` (lab homepage drafts a
 - [ ] Optional: pinch-to-zoom on phones (now: +/− buttons and drag).
 
 ## 7. Change log
+
+**2026-12-01 (Mike's notes)**: Applied Mike's Nov 30 notes (see section 2). The hero now says what happens after a report; "Cómo reportar" has two steps; the 29/496 box, the source lines, the table, the "no app" pill and FAQ, the bite FAQ and "bite is painless" are gone; iNaturalist is a button; the alerts section keeps only the Facebook button; new FAQ on what happens if it is a chirimacha; "Quiénes somos" rewritten as Mike edited it; the research box adds "Un sistema inmunológico para la ciudad" (Levy MZ, Tamayo LD, et al., PLOS NTD 2026) with a Spanish summary. README screenshots refreshed.
 
 **2026-11-25 (draft v3)**: Whole-insect photo from the Facebook cover banner in the hero and in "Recognize it" (no more tag; markers moved). iNaturalist: a "compare your insect" box with a link to the photos, a FAQ entry, a link under the map and in the sources. Live numbers: Google Apps Script for the report sheet (district totals only) and page code that refreshes counts, dates, circles, table and years from it, with the snapshot as fallback. `aggregate_reports.py` now reads the Google Sheet export and writes `reports.json`; counts updated to Nov 11, 2026 (716 reports, 444 in the province). Top draft banner removed; the footer note and `noindex` stay until the team approves.
 
