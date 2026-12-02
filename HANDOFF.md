@@ -86,7 +86,7 @@ Related repository: `SILvennxaenecesito/levy-lab-website` (lab homepage drafts a
 - [ ] Ask Mike what the line in the margin next to the FAQs "¿Van a publicar mi nombre o mi dirección?" and "¿Y si no es una chirimacha?" means (move them? keep them?). They are unchanged for now.
 - [ ] "An immune system for the city" is described in Spanish and links to the article, which is in English. Link a Spanish version instead if the lab has one (or the Spanish explainer, once it exists).
 - [ ] Original file and credit for the photo (now the Facebook cover banner); credits for the video.
-- [ ] Deploy the sheet script (the sheet owner, about 5 minutes: `tools/apps-script/README.md`), then put its address in `site/data/live.json` and rebuild. Until then the page shows the Nov 25 snapshot.
+- [ ] Deploy the sheet script (about 5 minutes: `tools/apps-script/README.md`), then put its address in `site/data/live.json` and rebuild. Until then the page shows the Nov 25 snapshot. Sil has view access only, so the plan (Dec 2) is: script in Sil's copy of the sheet, with the `SOURCE_SHEET_ID` script property pointing at the team's sheet.
 - [ ] iNaturalist: check with the account owner that the site may link the observations, and that their locations are obscured (geoprivacy), because iNaturalist's map shows where each insect was found. If they are not, drop the map link or obscure the observations first.
 - [ ] Partner names and logos.
 - [ ] Hosting and domain.
@@ -97,6 +97,8 @@ Related repository: `SILvennxaenecesito/levy-lab-website` (lab homepage drafts a
 - [ ] Optional: pinch-to-zoom on phones (now: +/− buttons and drag).
 
 ## 7. Change log
+
+**2026-12-02**: The sheet script can now live in a copy and read the team's sheet (script property `SOURCE_SHEET_ID`, kept out of the repository). Tested against the snapshot both ways: same totals.
 
 **2026-12-01 (Mike's notes)**: Applied Mike's Nov 30 notes (see section 2). The hero now says what happens after a report; "Cómo reportar" has two steps; the 29/496 box, the source lines, the table, the "no app" pill and FAQ, the bite FAQ and "bite is painless" are gone; iNaturalist is a button; the alerts section keeps only the Facebook button; new FAQ on what happens if it is a chirimacha; "Quiénes somos" rewritten as Mike edited it; the research box adds "Un sistema inmunológico para la ciudad" (Levy MZ, Tamayo LD, et al., PLOS NTD 2026) with a Spanish summary. README screenshots refreshed.
 

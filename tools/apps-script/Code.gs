@@ -11,6 +11,12 @@
  *
  * Setup: see tools/apps-script/README.md (about 5 minutes, once).
  * The same rules are in tools/aggregate_reports.py; keep both in step.
+ *
+ * Where the reports come from: the sheet this script is attached to, unless
+ * the script property SOURCE_SHEET_ID is set (Project Settings > Script
+ * properties). Set it to the ID of the team's sheet to attach the script to a
+ * copy you own and still read the team's live sheet; view access is enough.
+ * Keep the ID in the script property only, never in this repository.
  */
 
 var SHEET_NAME = 'DENUNCIAS';
@@ -77,9 +83,16 @@ function isoDate_(v, tz) {
   return m ? m[1] + '-' + m[2] + '-' + m[3] : null;
 }
 
+/** The report sheet: the team's sheet if SOURCE_SHEET_ID is set, otherwise the one this script is attached to. */
+function sourceSpreadsheet_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SOURCE_SHEET_ID');
+  return id && id.trim() ? SpreadsheetApp.openById(id.trim()) : SpreadsheetApp.getActive();
+}
+
 function buildTotals_() {
-  var ss = SpreadsheetApp.getActive();
+  var ss = sourceSpreadsheet_();
   var sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) throw new Error('Tab not found: ' + SHEET_NAME);
   var tz = ss.getSpreadsheetTimeZone() || 'America/Lima';
   var last = sheet.getLastRow();
   var header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });

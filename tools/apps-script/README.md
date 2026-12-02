@@ -14,22 +14,34 @@ into the page (`site/data/reports.json`). Nothing breaks.
 
 ## Set it up (once, about 5 minutes)
 
-Do this with the Google account that owns the sheet (or an editor the team trusts).
+The script has to live in a Google Sheet you can edit. There are two ways:
+
+- **You can edit the team's sheet:** attach the script to it (skip step 3).
+- **You can only view the team's sheet:** make a copy (**Archivo → Crear una copia**) or use any sheet you own,
+  attach the script there, and do step 3 so it reads the team's sheet. A copy on its own never gets the team's
+  new rows; with step 3 the script reads the team's sheet every time, so the copy's own rows don't matter.
 
 1. Open the sheet. Menu **Extensiones → Apps Script** (English: Extensions → Apps Script).
-2. Delete the sample code in `Code.gs` and paste in the whole of [`Code.gs`](Code.gs) from this folder.
-   Save (disk icon). Name the project "Alerta Chirimacha – totales".
-3. Optional check: pick `previewTotals` in the function menu, press **Ejecutar** (Run), allow access when
-   Google asks, then open **Registro de ejecución** (Execution log). You should see the same totals as the
-   website, and no names or phone numbers.
-4. **Implementar → Nueva implementación** (Deploy → New deployment). Gear icon → **Aplicación web** (Web app).
+2. Delete the sample code in `Code.gs` and paste in the whole of [`Code.gs`](Code.gs) from this folder
+   (on GitHub, the "Copy raw file" button copies it). Save (disk icon). Name the project "Alerta Chirimacha – totales".
+3. Only if the script is not in the team's sheet: **Configuración del proyecto** (gear icon, Project Settings) →
+   **Propiedades de la secuencia de comandos** (Script properties) → **Agregar** (Add):
+   - Propiedad: `SOURCE_SHEET_ID`
+   - Valor: the team's sheet ID, the long code between `/d/` and `/edit` in its address.
+   Save. Keep the ID there only: never put it in this repository.
+4. Back in the editor, pick `previewTotals` in the function menu and press **Ejecutar** (Run). Google asks for
+   permission the first time: choose your account, and if it says the app isn't verified, click **Configuración
+   avanzada → Ir a Alerta Chirimacha – totales** (Advanced → Go to …), then **Permitir** (Allow). If step 3 is set,
+   the permission covers your Google Sheets because the script opens the team's sheet; it only reads six columns.
+   Open **Registro de ejecución** (Execution log): you should see the same totals as the website, and no names or phone numbers.
+5. **Implementar → Nueva implementación** (Deploy → New deployment). Gear icon → **Aplicación web** (Web app).
    - Descripción: `totales para el sitio web`
    - Ejecutar como: **Yo** (Me)
    - Quién tiene acceso: **Cualquier persona** (Anyone)
-   Press **Implementar** and allow access.
-5. Copy the **URL de la aplicación web**. It looks like `https://script.google.com/macros/s/AKfy…/exec`.
+   Press **Implementar**.
+6. Copy the **URL de la aplicación web**. It looks like `https://script.google.com/macros/s/AKfy…/exec`.
    Open it in a browser: you should see a short block of numbers (JSON), nothing else.
-6. Put the URL in `site/data/live.json`:
+7. Put the URL in `site/data/live.json`:
    ```json
    {"url": "https://script.google.com/macros/s/AKfy…/exec"}
    ```
@@ -40,6 +52,9 @@ Do this with the Google account that owns the sheet (or an editor the team trust
 
 From then on, every visit to the site asks the script for the numbers. The script recomputes at most every
 10 minutes, so a new row appears on the site within about 10 minutes.
+
+The script runs as the person who deployed it. If that person loses access to the team's sheet, the script stops
+answering and the site goes back to its built-in snapshot; deploy it again from someone who has access.
 
 ### "Anyone" means the totals are public, not the sheet
 
@@ -72,4 +87,6 @@ change the other.
 
 - Never change `doGet` to return rows, names, phone numbers, addresses, household codes (`UNICODE`) or photo links.
 - Never use **Archivo → Compartir → Publicar en la web** on the sheet, and never make the sheet "anyone with the link".
-- If the sheet moves to a new file, attach the script to the new file and redeploy.
+- If the sheet moves to a new file, attach the script to the new file and redeploy (or change `SOURCE_SHEET_ID`).
+- A copy made only to hold the script doesn't need the residents' data: you can clear its tabs, because the script
+  reads the team's sheet. Don't delete the file itself, since the script lives in it.
